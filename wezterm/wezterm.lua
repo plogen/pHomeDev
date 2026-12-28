@@ -32,8 +32,13 @@ config.hide_tab_bar_if_only_one_tab = false
 
 -- ─── Window ──────────────────────────────────────────────────────────────────
 config.window_padding = { left = 8, right = 8, top = 6, bottom = 6 }
-config.initial_cols = 220
-config.initial_rows = 50
+config.adjust_window_size_when_changing_font_size = false
+-- Only set an initial grid size off Linux; tiling WMs (Hyprland) size the
+-- window themselves and forcing 220x50 can race with initial PTY sizing.
+if not wezterm.target_triple:find("linux") then
+  config.initial_cols = 220
+  config.initial_rows = 50
+end
 
 -- ─── Keys ────────────────────────────────────────────────────────────────────
 -- Leader key: CTRL+A (like tmux)
