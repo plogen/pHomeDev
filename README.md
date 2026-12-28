@@ -24,7 +24,17 @@ cd pHomeDev
 .\setup-windows.ps1
 ```
 
-### Linux
+### Omarchy (4.x)
+
+```bash
+git clone -b omarchy https://github.com/plogen/pHomeDev.git ~/pHomeDev
+cd ~/pHomeDev
+bash setup-omarchy.sh
+```
+
+`setup-omarchy.sh` is idempotent and non-destructive: it links `wezterm/wezterm.lua` to `~/.config/wezterm/wezterm.lua`, installs an Omarchy `theme-set` hook to sync WezTerm colors from `colors.toml`, layers Neovim options/keymaps/plugins onto Omarchy's `~/.config/nvim` (preserving `remote_clipboard.lua`, `theme.lua`, and theme hot-reload), adds the Hyprland `org.wezfurlong.wezterm` terminal tag, and sets WezTerm as default in `~/.config/xdg-terminals.list` with `foot` as fallback.
+
+### Linux (generic)
 
 ```bash
 git clone https://github.com/plogen/pHomeDev.git
