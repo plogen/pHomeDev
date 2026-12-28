@@ -2,11 +2,26 @@ local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 
 -- ─── Shell ───────────────────────────────────────────────────────────────────
--- Use PowerShell as default shell (enables cd across drives, better scripting)
-config.default_prog = { "pwsh.exe", "-NoLogo" }
+-- Use PowerShell as default shell on Windows (enables cd across drives, better scripting)
+if wezterm.target_triple:find("windows") then
+  config.default_prog = { "pwsh.exe", "-NoLogo" }
+end
+
+-- ─── Wayland / Hyprland ──────────────────────────────────────────────────────
+if wezterm.target_triple:find("linux") then
+  config.enable_wayland = true
+  config.window_decorations = "NONE"
+end
 
 -- ─── Appearance ──────────────────────────────────────────────────────────────
-config.color_scheme = "Catppuccin Mocha"
+local omarchy_theme_path = wezterm.config_dir .. "/omarchy-theme.lua"
+local omarchy_ok, omarchy_colors = pcall(dofile, omarchy_theme_path)
+if omarchy_ok and type(omarchy_colors) == "table" then
+  config.colors = omarchy_colors
+  wezterm.add_to_config_reload_watch_list(omarchy_theme_path)
+else
+  config.color_scheme = "Catppuccin Mocha"
+end
 config.font = wezterm.font("JetBrains Mono", { weight = "Regular" })
 config.font_size = 13.0
 config.window_background_opacity = 0.97
