@@ -1,6 +1,13 @@
 local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 
+-- ─── Environment ─────────────────────────────────────────────────────────────
+-- Work around WezTerm dropping CSI ; r (\e[;r), which breaks scroll margins in
+-- Antigravity CLI (agy) on both Windows and Linux.
+config.set_environment_variables = {
+  AGY_CLI_DISABLE_ESCAPE_SEQUENCE_OPTIMIZATIONS = "1",
+}
+
 -- ─── Shell ───────────────────────────────────────────────────────────────────
 -- Use PowerShell as default shell on Windows (enables cd across drives, better scripting)
 if wezterm.target_triple:find("windows") then

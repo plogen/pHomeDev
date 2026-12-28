@@ -128,19 +128,6 @@ EOF
 fi
 rm -f "${XDG_CACHE_HOME:-$HOME/.cache}/xdg-terminal-exec"
 
-echo "==> Routing Antigravity (agy) launcher to foot (avoids WezTerm redraw bug) ..."
-link_file "$REPO/omarchy/agy-in-foot.sh" "$HOME/.local/bin/agy-in-foot"
-AGY_DESKTOP="${XDG_DATA_HOME:-$HOME/.local/share}/applications/omarchy-agent-agy.desktop"
-if [[ -f "$AGY_DESKTOP" ]]; then
-  if grep -q "^Exec=$HOME/.local/bin/agy-in-foot$" "$AGY_DESKTOP"; then
-    echo "    omarchy-agent-agy.desktop already uses foot."
-  else
-    backup_file "$AGY_DESKTOP"
-    sed -i "s|^Exec=.*|Exec=$HOME/.local/bin/agy-in-foot|" "$AGY_DESKTOP"
-    echo "    Updated $AGY_DESKTOP to use $HOME/.local/bin/agy-in-foot"
-  fi
-fi
-
 if command -v hyprctl >/dev/null 2>&1 && [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
   echo "==> Reloading Hyprland ..."
   hyprctl reload >/dev/null
